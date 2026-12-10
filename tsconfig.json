@@ -1,0 +1,9 @@
+{
+	"extends": "./tsconfig/base.json",
+	"include": ["**/*.ts", "**/*.js"],
+	"compilerOptions": {
+		/* Check the JavaScript presets against the oxlint and oxfmt types. */
+		"allowJs": true,
+		"checkJs": true
+	}
+}

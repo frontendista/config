@@ -1,0 +1,12 @@
+[tools]
+node = "26.14.0"
+pnpm = "12.26.0"
+
+[settings]
+# Same rule as `minimumReleaseAge` in pnpm-workspace.yaml: do not resolve
+# tool versions that are less than 7 days old. It does not apply to the mise
+# binary in CI: `.github/actions/setup/action.yml` sets that rule itself.
+minimum_release_age = "7d"
+# Approved exception: Node and pnpm may use their latest releases. Their
+# versions are pinned exactly above, so update them on purpose.
+minimum_release_age_excludes = ["node", "pnpm"]

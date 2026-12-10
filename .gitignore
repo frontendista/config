@@ -1,0 +1,6 @@
+# Dependencies
+node_modules
+
+# Local tool state
+.claude/settings.local.json
+.DS_Store

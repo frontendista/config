@@ -1,0 +1,11 @@
+# Store text files with LF in the repository and check them out with LF on
+# all platforms.
+* text=auto eol=lf
+
+*.ts    text diff=javascript
+*.js    text diff=javascript
+*.json  text
+*.yaml  text
+*.yml   text
+*.toml  text
+*.md    text diff=markdown

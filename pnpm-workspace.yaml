@@ -1,0 +1,44 @@
+packages:
+  - .
+
+# --- Supply-chain hardening -------------------------------------------------
+# Reference: https://pnpm.io/supply-chain-security
+# Same policy as github.com/frontendista/spa-template.
+
+# Do not resolve package versions that are less than 7 days old (in minutes).
+# pnpm also re-checks the existing lockfile entries against this rule.
+minimumReleaseAge: 10080
+# Fail the install when no version satisfies the age rule (no fallback to a
+# newer version).
+minimumReleaseAgeStrict: true
+# Fail when the registry metadata has no publish time, because the age is
+# then unknown.
+minimumReleaseAgeIgnoreMissingTime: false
+# Versions that are explicitly approved even though they are newer than the
+# minimum release age. Keep this list exact (name@version), and remove each
+# entry when the version is older than the minimum release age.
+minimumReleaseAgeExclude: []
+
+# Fail when a package version has a lower trust level (for example, no
+# provenance or trusted publisher) than its earlier versions.
+trustPolicy: no-downgrade
+# Reviewed exceptions. Keep them exact (name@version).
+trustPolicyExclude: []
+
+# Transitive dependencies must come from the registry, not from git or
+# tarball URLs.
+blockExoticSubdeps: true
+
+# Run install scripts only for packages that are explicitly approved here.
+allowBuilds: {}
+# Fail the install when a dependency has a build script that is not reviewed.
+strictDepBuilds: true
+dangerouslyAllowAllBuilds: false
+
+# Verify package contents in the store before they are linked.
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+
+# Save exact versions (no ^ or ~) when you run `pnpm add`.
+saveExact: true
+savePrefix: ""
