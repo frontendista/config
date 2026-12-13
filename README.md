@@ -42,6 +42,13 @@ The package is not on npm. Projects install it from this GitHub repository. It h
 
    export default defineConfig({
    	extends: [base, react, vitest],
+   	// oxlint does not take `env` from the presets in `extends` (checked with
+   	// oxlint 1.97). Set it again, or the browser globals of the React preset
+   	// are not defined.
+   	env: {
+   		...base.env,
+   		...react.env,
+   	},
    	ignorePatterns: ["src/routeTree.gen.ts"],
    });
    ```
