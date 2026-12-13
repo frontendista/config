@@ -5,9 +5,11 @@ packages:
 # Reference: https://pnpm.io/supply-chain-security
 # Same policy as github.com/frontendista/spa-template.
 
-# Do not resolve package versions that are less than 7 days old (in minutes).
-# pnpm also re-checks the existing lockfile entries against this rule.
-minimumReleaseAge: 10080
+# Do not resolve package versions that are less than 1 day old (in minutes).
+# The same rule is in all Frontendista repositories (approved by the project
+# owner on 2026-12-13). pnpm also re-checks the existing lockfile entries
+# against this rule.
+minimumReleaseAge: 1440
 # Fail the install when no version satisfies the age rule (no fallback to a
 # newer version).
 minimumReleaseAgeStrict: true

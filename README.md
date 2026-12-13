@@ -24,13 +24,13 @@ The package is not on npm. Projects install it from this GitHub repository. It h
 1. Install the package and the tools:
 
    ```sh
-   pnpm add -D github:frontendista/config#main
+   pnpm add -D github:frontendista/config#<commit>
    pnpm add -D oxlint oxlint-tsgolint oxfmt
    ```
 
    `oxlint`, `oxlint-tsgolint`, and `oxfmt` are optional peer dependencies. Install only the tools that the project uses. The base oxlint preset is type-aware, so it needs `oxlint-tsgolint` (or `tsrs`).
 
-   The lockfile of the project pins `#main` to one commit. To get the latest presets, run `pnpm update @frontendista/config`.
+   Pin the full commit hash of `main` in `package.json`, as the Frontendista projects do. To get newer presets, change the hash to a newer commit of `main`, then run `pnpm install`.
 
 2. Make `oxlint.config.ts`. `extends` merges the presets from the first to the last. Put the rules of the project in the same file:
 
